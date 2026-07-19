@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرجع پیشرفته اسعار افغانستان (دیتابیس آنلاین)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; padding: 25px 0; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        h2 { color: #1e3c72; margin-top: 0; display: inline-block; }
+        .time-badge { float: left; background: #e9ecef; color: #495057; padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 14px; text-align: center; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; color: #555; font-weight: 600; }
+        .buy-price { color: #28a745; font-weight: bold; }
+        .sell-price { color: #dc3545; font-weight: bold; }
+        .badge { background: #007bff; color: white; padding: 3px 8px; border-radius: 5px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇦🇫 پلتفرم هوشمند نرخ اسعار کابل</h1>
+            <p>قدرت گرفته از پایتون و پایگاه داده SQLite</p>
+        </header>
+
+        <div class="card">
+            <div>
+                <h2>💵 جدول جامع صرافی (سرای شهزاده)</h2>
+                <span class="time-badge">⏳ آخرین بروزرسانی: {{ last_update }}</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>نوع ارز / خدمات</th>
+                        <th>خرید (افغانی)</th>
+                        <th>فروش (افغانی)</th>
+                        <th>وضعیت سیستم</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rate in rates %}
+                    <tr>
+                        <td style="text-align: right; font-weight: 600;">{{ rate.name }}</td>
+                        <td class="buy-price">{{ rate.buy }}</td>
+                        <td class="sell-price">{{ rate.sell }}</td>
+                        <td><span class="badge">ذخیره در دیتابیس</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">در حال راه‌اندازی و دریافت اطلاعات...</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
